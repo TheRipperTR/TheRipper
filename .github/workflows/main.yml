@@ -29,6 +29,11 @@ jobs:
       - name: Build plugins
         run: gradle ExampleProvider:make makePluginsJson
 
+      - name: Fix download links
+        run: |
+          sed -i 's#https://raw.githubusercontent.com/TheRipperTR/TheRipper/builds/#https://cdn.jsdelivr.net/gh/TheRipperTR/TheRipper@builds/#g' repo.json
+          find . -name "plugins.json" -exec sed -i 's#https://raw.githubusercontent.com/TheRipperTR/TheRipper/builds/#https://cdn.jsdelivr.net/gh/TheRipperTR/TheRipper@builds/#g' {} \;
+
       - name: Prepare publication
         run: |
           mkdir -p /tmp/publish
