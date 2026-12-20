@@ -14,16 +14,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          path: src
-
-      - name: Checkout Builds
-        uses: actions/checkout@v4
-        with:
-          ref: builds
-          path: builds
 
       - name: Set up JDK
         uses: actions/setup-java@v5
@@ -35,18 +27,25 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build plugins
-        run: |
-          cd src
-          gradle ExampleProvider:make makePluginsJson
+        run: gradle ExampleProvider:make makePluginsJson
 
-      - name: Publish plugins
+      - name: Prepare publication
         run: |
-          cp src/ExampleProvider/build/*.cs3 builds/
-          cp src/build/plugins.json builds/
-          cp src/repo.json builds/
-          cd builds
+          mkdir -p /tmp/publish
+          find . -name "*.cs3" -exec cp {} /tmp/publish/ \;
+          find . -name "plugins.json" -exec cp {} /tmp/publish/ \;
+          cp repo.json /tmp/publish/
+          ls -la /tmp/publish
+
+      - name: Publish builds branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/publish
+          git init
+          git checkout -b builds
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add .
-          git commit -m "Update TheRipper plugins" || true
-          git push origin builds
+          git commit -m "Publish TheRipper"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" builds
