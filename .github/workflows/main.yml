@@ -20,16 +20,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build plugins
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease
+        run: gradle assembleRelease
 
-      - name: Upload APK
+      - name: Upload plugin files
         uses: actions/upload-artifact@v4
         with:
           name: TheRipper
           path: "**/build/outputs/**/*.jar"
+          if-no-files-found: error
