@@ -6,13 +6,24 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Source
         uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Checkout Builds
+        uses: actions/checkout@v4
+        with:
+          ref: builds
+          path: builds
 
       - name: Set up JDK
         uses: actions/setup-java@v5
@@ -24,11 +35,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build plugins
-        run: gradle ExampleProvider:make
+        run: |
+          cd src
+          gradle ExampleProvider:make makePluginsJson
 
-      - name: Upload plugin files
-        uses: actions/upload-artifact@v4
-        with:
-          name: TheRipper
-          path: "**/build/*.cs3"
-          if-no-files-found: error
+      - name: Publish plugins
+        run: |
+          cp src/ExampleProvider/build/*.cs3 builds/
+          cp src/build/plugins.json builds/
+          cp src/repo.json builds/
+          cd builds
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Update TheRipper plugins" || true
+          git push origin builds
