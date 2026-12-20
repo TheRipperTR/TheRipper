@@ -1,0 +1,18 @@
+[
+    {
+        "url": "https://cdn.jsdelivr.net/gh/TheRipperTR/TheRipper@builds/ExampleProvider.cs3",
+        "status": 3,
+        "version": -1,
+        "name": "ExampleProvider",
+        "internalName": "ExampleProvider",
+        "authors": [
+            "TheRipperTR"
+        ],
+        "description": "TheRipper - HDFilmCehennemi",
+        "fileSize": 2787,
+        "repositoryUrl": "https://github.com/TheRipperTR/TheRipper",
+        "language": "tr",
+        "apiVersion": 1,
+        "fileHash": "sha256-ada34a7750c1d8c892b3cc04d751bb31be0e2cab0bb80f0754cd402adda8ae57"
+    }
+]

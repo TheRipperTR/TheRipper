@@ -1,0 +1,8 @@
+{
+  "name": "TheRipper",
+  "description": "TheRipper Cloudstream Eklentileri",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://cdn.jsdelivr.net/gh/TheRipperTR/TheRipper@builds/plugins.json"
+  ]
+}
