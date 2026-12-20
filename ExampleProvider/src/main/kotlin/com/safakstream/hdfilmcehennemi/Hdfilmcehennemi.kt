@@ -6,7 +6,7 @@ import com.lagradost.cloudstream3.utils.*
 class Hdfilmcehennemi : MainAPI() {
     override var mainUrl = "https://www.hdfilmcehennemi.is"
     override var name = "TheRipper"
-    override val lang = "tr"
+    override var lang = "tr"
     override val hasMainPage = true
     override val hasQuickSearch = true
     override val supportedTypes = setOf(
